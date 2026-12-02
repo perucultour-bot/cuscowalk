@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
       from: fromEmail,
       to: booking.email,
       reply_to: companyEmail,
-      subject: "Confirmación de tu reserva - Cusco Walk",
+      subject: `Booking confirmed / Reserva confirmada – Cusco Walk (${booking.date}, ${booking.time})`,
       html: customerConfirmationEmail(booking),
     }).catch((e) => ({ data: null, error: e })),
   ]);
