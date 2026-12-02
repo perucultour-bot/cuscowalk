@@ -88,7 +88,6 @@ export function customerConfirmationEmail(b: BookingData) {
     <ul style="margin:0;padding-left:20px;">
       <li>Your booking is confirmed.</li>
       <li>Please arrive 5–10 minutes early.</li>
-      <li>We finish with a tasting of a traditional local drink.</li>
       <li>Need to change or cancel? Just reply to this email.</li>
     </ul>
 
@@ -96,7 +95,6 @@ export function customerConfirmationEmail(b: BookingData) {
     <ul style="margin:0;padding-left:20px;">
       <li>Tu reserva está confirmada.</li>
       <li>Llega 5–10 minutos antes, por favor.</li>
-      <li>Terminamos con una degustación de una bebida tradicional local.</li>
       <li>¿Necesitas cambiar o cancelar? Responde a este correo.</li>
     </ul>
 
