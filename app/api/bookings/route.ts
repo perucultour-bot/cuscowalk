@@ -59,29 +59,39 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, emailSent: false });
   }
 
-  try {
-    const resend = new Resend(apiKey);
+  // Respaldo: la reserva queda siempre en los logs de Vercel (Logs → buscar "RESERVA"),
+  // aunque falle el correo.
+  console.log("RESERVA", JSON.stringify({ ...booking, receivedAt: new Date().toISOString() }));
 
-    await Promise.all([
-      resend.emails.send({
-        from: fromEmail,
-        to: companyEmail,
-        subject: `Nueva reserva [${booking.tourLanguage.toUpperCase()}] — ${booking.firstName} ${booking.lastName} (${booking.date}, ${booking.time})`,
-        html: companyNotificationEmail(booking),
-      }),
-      resend.emails.send({
-        from: fromEmail,
-        to: booking.email,
-        subject: "Confirmación de tu reserva - Cusco Walk",
-        html: customerConfirmationEmail(booking),
-      }),
-    ]);
+  const resend = new Resend(apiKey);
 
-    return NextResponse.json({ ok: true, emailSent: true });
-  } catch (err) {
-    console.error("Error enviando correos de reserva:", err);
-    // La reserva puede seguir siendo válida aunque el correo falle;
-    // devolvemos error para que el cliente pueda avisar y reintentar.
-    return NextResponse.json({ ok: false, error: "No se pudo enviar el correo de confirmación" }, { status: 502 });
-  }
+  // OJO: el SDK de Resend NO lanza excepción cuando falla; devuelve { error }.
+  // Por eso revisamos el error de cada correo por separado.
+  const [toCompany, toCustomer] = await Promise.all([
+    resend.emails.send({
+      from: fromEmail,
+      to: companyEmail,
+      reply_to: booking.email,
+      subject: `Nueva reserva [${booking.tourLanguage.toUpperCase()}] — ${booking.firstName} ${booking.lastName} (${booking.date}, ${booking.time})`,
+      html: companyNotificationEmail(booking),
+    }).catch((e) => ({ data: null, error: e })),
+    resend.emails.send({
+      from: fromEmail,
+      to: booking.email,
+      reply_to: companyEmail,
+      subject: "Confirmación de tu reserva - Cusco Walk",
+      html: customerConfirmationEmail(booking),
+    }).catch((e) => ({ data: null, error: e })),
+  ]);
+
+  if (toCompany.error) console.error("RESEND ERROR (aviso a la empresa):", toCompany.error, booking);
+  if (toCustomer.error) console.error("RESEND ERROR (confirmación al cliente):", toCustomer.error, booking.email);
+
+  // La reserva es válida aunque falle el correo al cliente; el cliente ve la
+  // página de gracias y la reserva queda en los logs.
+  return NextResponse.json({
+    ok: true,
+    companyEmailSent: !toCompany.error,
+    customerEmailSent: !toCustomer.error,
+  });
 }
