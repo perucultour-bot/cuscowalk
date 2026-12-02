@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "./Providers";
 
@@ -33,14 +33,21 @@ export default function Hero() {
   return (
     <section id="hero" className="relative min-h-screen flex flex-col justify-end overflow-hidden">
       <div className="absolute inset-0 z-0 bg-negro">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/plaza-de-armas-atardecer.webp"
-          alt="Plaza de Armas de Cusco al atardecer"
-          className="w-full h-full object-cover object-[68%_55%] sm:object-[center_58%]"
-          fetchPriority="high"
-          loading="eager"
-        />
+        {/* Celular: recorte vertical liviano (~150 KB). Escritorio: 1600 px (~210 KB). */}
+        <picture>
+          <source media="(max-width: 640px)" srcSet="/images/hero-mobile.webp" type="image/webp" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/hero-1600.webp"
+            alt="Plaza de Armas de Cusco al atardecer"
+            width={1600}
+            height={1200}
+            className="w-full h-full object-cover object-[center_55%] sm:object-[center_58%]"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-t from-negro via-negro/55 to-negro/10" />
       </div>
 
@@ -54,12 +61,8 @@ export default function Hero() {
         {lang === "es" ? "Ver todas las fotos" : "See all photos"}
       </a>
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 container-cw pb-14 sm:pb-16 lg:pb-20 pt-32"
-      >
+      {/* Animación con CSS: el texto se ve apenas carga el HTML, sin esperar JavaScript. */}
+      <div className="hero-in relative z-10 container-cw pb-14 sm:pb-16 lg:pb-20 pt-32">
         <h1 className="font-serif font-semibold text-[10vw] sm:text-5xl lg:text-6xl leading-[1.08] max-w-2xl text-crema">
           {t.hero.titleLine1}
           <br />
@@ -82,7 +85,7 @@ export default function Hero() {
           <div><b className="block font-serif text-3xl text-crema">5.0/5</b><span className="text-sm text-[#B9B2A0]">{t.hero.stat2}</span></div>
           <div><b className="block font-serif text-3xl text-crema">2h</b><span className="text-sm text-[#B9B2A0]">{t.hero.stat3}</span></div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

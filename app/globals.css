@@ -62,3 +62,11 @@ body {
 .prose-cw img {
   @apply rounded my-6 w-full object-cover border border-piedra-200 dark:border-negro-800;
 }
+
+/* Entrada suave del texto principal, sin depender de JavaScript */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-in { animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .hero-in { animation: none; } }

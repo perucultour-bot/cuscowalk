@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo-cusco-walk.jpg" alt="Cusco Walk" className="h-11 w-11 rounded object-cover flex-none" />
+            <img src="/images/logo-96.webp" alt="Cusco Walk" className="h-11 w-11 rounded object-cover flex-none" />
             <p className="text-sm max-w-[220px]">{t.footer.tagline}</p>
           </div>
 

@@ -29,7 +29,7 @@ export default function Header() {
         <div className="container-cw flex items-center justify-between gap-6">
           <a href="/#hero" className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo-cusco-walk.jpg" alt="Cusco Walk" className="h-10 w-10 rounded object-cover" />
+            <img src="/images/logo-96.webp" alt="Cusco Walk" className="h-10 w-10 rounded object-cover" />
           </a>
           <nav className="hidden lg:flex items-center gap-8">
             {NAV_KEYS.map((k) => (
@@ -66,7 +66,7 @@ export default function Header() {
           <div className="flex justify-between items-center mb-10">
             <span className="flex items-center gap-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/logo-cusco-walk.jpg" alt="Cusco Walk" className="h-9 w-9 rounded object-cover" />
+      <img src="/images/logo-96.webp" alt="Cusco Walk" className="h-9 w-9 rounded object-cover" />
     </span>
             <button onClick={() => setDrawerOpen(false)} className="w-9 h-9 rounded-full border border-piedra-200" aria-label="Cerrar menú">✕</button>
           </div>
