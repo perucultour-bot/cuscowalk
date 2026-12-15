@@ -12,7 +12,8 @@ export const dictionary = {
       cta1: "Reservar Gratis",
       cta2: "Ver el Recorrido",
       stat1: "viajeros ya exploraron Cusco con nosotros",
-      stat2: "calificación 5.0 en las mejores plataformas de viaje",
+      stat2: "en FREETOUR.com, con más de 340 opiniones",
+      ratingsLead: "Opiniones verificadas:",
       stat3: "de historia, leyendas y arquitectura inca",
     },
     about: {
@@ -122,7 +123,8 @@ export const dictionary = {
       cta1: "Book Free Now",
       cta2: "See the Route",
       stat1: "travelers have already explored Cusco with us",
-      stat2: "5.0 rating on the top travel platforms",
+      stat2: "on FREETOUR.com, from 340+ reviews",
+      ratingsLead: "Verified reviews:",
       stat3: "of history, legends and Inca architecture",
     },
     about: {

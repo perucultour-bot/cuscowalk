@@ -4,6 +4,13 @@ import { useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "./Providers";
 
+// Puntuaciones reales y públicas. Actualízalas de vez en cuando.
+const RATINGS = [
+  { name: "FREETOUR.com", score: "9.7/10", url: "https://www.freetour.com/cusco/cusco-free-tour-history-culture-local-drinks" },
+  { name: "Booking.com", score: "9.2/10", url: "https://www.booking.com/attractions/pe/prxqlsjldi26-cusco-free-cultural-walking-tour-with-local-drink-tastings.html" },
+  { name: "GetYourGuide", score: "4.8/5", url: "https://www.getyourguide.com/cusco-l359/cusco-historic-walking-tour-scenic-views-with-local-drink-t867527/" },
+];
+
 function AnimatedCounter({ target }: { target: number }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
@@ -82,9 +89,17 @@ export default function Hero() {
         </div>
         <div className="mt-10 sm:mt-14 flex gap-10 flex-wrap border-t border-white/15 pt-7">
           <div><AnimatedCounter target={14280} /><span className="text-sm text-[#B9B2A0]">{t.hero.stat1}</span></div>
-          <div><b className="block font-serif text-3xl text-crema">5.0/5</b><span className="text-sm text-[#B9B2A0]">{t.hero.stat2}</span></div>
+          <div><b className="block font-serif text-3xl text-crema">9.7/10</b><span className="text-sm text-[#B9B2A0]">{t.hero.stat2}</span></div>
           <div><b className="block font-serif text-3xl text-crema">2h</b><span className="text-sm text-[#B9B2A0]">{t.hero.stat3}</span></div>
         </div>
+        <p className="mt-5 text-sm text-[#D8D3C4] flex flex-wrap gap-x-3 gap-y-1">
+          <span>★ {t.hero.ratingsLead}</span>
+          {RATINGS.map((r) => (
+            <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-2 hover:text-amarillo">
+              {r.name} {r.score}
+            </a>
+          ))}
+        </p>
       </div>
     </section>
   );

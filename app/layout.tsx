@@ -10,9 +10,9 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrai
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cuscowalk.com"),
-  title: "Cusco Walk — Free Walking Tour en Cusco | Descubre Cusco como un Local",
+  title: "Free Walking Tour Cusco | Inca & Colonial Walk | Cusco Walk",
   description:
-    "Free Walking Tour en Cusco con guías locales. Recorre la Plaza de Armas, San Blas, Hatun Rumiyoq y San Cristóbal en un tour a pie gratuito de 2 horas. Reserva en menos de un minuto.",
+    "Free 2-hour walking tour with a licensed local guide: Plaza de Armas, Inca walls, San Blas and a city viewpoint. Daily 10:30, 1:00 & 3:30. Book free.",
   keywords: [
     "Free Walking Tour Cusco", "Walking Tour Cusco", "Cusco Walking Tour", "Best Walking Tour Cusco",
     "Free Tour Cusco", "Cusco City Tour", "Cusco Local Guide", "Walking Tour Peru",
@@ -21,9 +21,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Cusco Walk",
-    title: "Cusco Walk — Free Walking Tour en Cusco",
-    description: "Explora la ciudad con guías locales apasionados. Tour a pie gratuito de 2 horas por el corazón histórico de Cusco.",
-    locale: "es_PE",
+    title: "Free Walking Tour Cusco | Inca & Colonial Walk",
+    description: "Free 2-hour walk through Inca and colonial Cusco with a licensed local guide. Daily departures from Plaza de Armas. Book free in 1 minute.",
+    locale: "en_US",
+    alternateLocale: ["es_PE"],
     url: "/",
   },
   twitter: { card: "summary_large_image" },
@@ -35,10 +36,9 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "TouristTrip",
   name: "Cusco Walk — Free Walking Tour",
-  description: "Tour a pie gratuito de 2 horas por el centro histórico de Cusco, incluyendo Plaza de Armas, Hatun Rumiyoq, San Blas y San Cristóbal.",
+  description: "Free 2-hour walking tour of historic Cusco with a licensed local guide: Plaza de Armas, Hatun Rumiyoq Inca walls, San Blas and a city viewpoint.",
   provider: { "@type": "TravelAgency", name: "Cusco Walk", email: "perucultour@gmail.com", areaServed: "Cusco, Peru" },
   offers: { "@type": "Offer", price: "0", priceCurrency: "PEN", availability: "https://schema.org/InStock" },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "5.0", reviewCount: "61" },
 };
 
 const faqJsonLd = {
