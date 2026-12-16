@@ -6,8 +6,10 @@ import { Scene } from "./Illustrations";
 
 // Celular: lista vertical con línea de tiempo.
 // Tablet y escritorio: mosaico de tarjetas con la foto arriba.
-// Todas las fotos tienen el mismo tamaño. En escritorio (3 columnas) la última
-// tarjeta queda sola, así que se centra en la columna del medio.
+// En escritorio (3 columnas) dos fotos de ciudad ocupan dos columnas para que
+// las 10 paradas llenen 4 filas completas: la Plaza de Armas (01) y el mirador
+// de San Cristóbal (09). En tablet (2 columnas) todas miden igual: 5 filas.
+const WIDE = [0, 8];
 export default function Itinerary() {
   const { t } = useApp();
   const last = t.itinerary.stops.length - 1;
@@ -27,7 +29,7 @@ export default function Itinerary() {
             style={{ backgroundImage: "repeating-linear-gradient(var(--tw-gradient-stops))", backgroundColor: "transparent" }}
           />
           {t.itinerary.stops.map((stop, i) => {
-            const centerLast = i === last && last % 3 === 0;
+            const wide = WIDE.includes(i);
             return (
               <motion.div
                 key={i}
@@ -35,7 +37,7 @@ export default function Itinerary() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5 }}
-                className={`relative grid grid-cols-[48px_1fr] gap-5 py-7 sm:flex sm:flex-col sm:gap-0 sm:py-0 sm:rounded sm:overflow-hidden sm:border sm:border-piedra-200 sm:bg-white dark:sm:border-negro-800 dark:sm:bg-negro-800 ${centerLast ? "lg:col-start-2" : ""}`}
+                className={`relative grid grid-cols-[48px_1fr] gap-5 py-7 sm:flex sm:flex-col sm:gap-0 sm:py-0 sm:rounded sm:overflow-hidden sm:border sm:border-piedra-200 sm:bg-white dark:sm:border-negro-800 dark:sm:bg-negro-800 ${wide ? "lg:col-span-2" : ""}`}
               >
                 <div className="w-12 h-12 rounded-full border border-piedra-200 bg-white dark:bg-negro-soft flex items-center justify-center font-mono text-sm text-piedra relative z-10 flex-none sm:absolute sm:top-3 sm:left-3 sm:z-20 sm:w-10 sm:h-10 sm:border-none sm:bg-amarillo sm:text-[#151513] sm:font-semibold sm:shadow">
                   {String(i + 1).padStart(2, "0")}
@@ -45,7 +47,7 @@ export default function Itinerary() {
                     <h3 className="font-serif text-xl">{stop.t}</h3>
                     <p className="text-piedra text-sm mt-2 max-w-md">{stop.d}</p>
                   </div>
-                  <div className={`aspect-[4/3] rounded overflow-hidden border border-piedra-200 dark:border-negro-800 sm:rounded-none sm:border-0 sm:order-first`}>
+                  <div className={`aspect-[4/3] rounded overflow-hidden border border-piedra-200 dark:border-negro-800 sm:rounded-none sm:border-0 sm:order-first ${wide ? "lg:aspect-[11/4]" : ""}`}>
                     {i === last ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src="/images/brindis-pisco-sour.webp" alt="" className="w-full h-full object-cover" loading="lazy" />
