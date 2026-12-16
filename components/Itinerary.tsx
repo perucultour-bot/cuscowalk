@@ -4,8 +4,13 @@ import { motion } from "framer-motion";
 import { useApp } from "./Providers";
 import { Scene } from "./Illustrations";
 
+// Celular: lista vertical con línea de tiempo.
+// Tablet y escritorio: mosaico de tarjetas con la foto arriba.
+// La primera parada (punto de encuentro) y la última (brindis) ocupan dos columnas
+// para que las filas queden completas: 10 paradas = 6 filas de 2 o 4 filas de 3.
 export default function Itinerary() {
   const { t } = useApp();
+  const last = t.itinerary.stops.length - 1;
 
   return (
     <section id="itinerary" className="py-8 sm:py-12 lg:py-16">
@@ -16,39 +21,42 @@ export default function Itinerary() {
           <p className="mt-4 text-piedra text-lg">{t.itinerary.sub}</p>
         </motion.div>
 
-        <div className="relative">
+        <div className="relative sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 lg:gap-6">
           <div
-            className="absolute left-6 sm:left-[29px] top-2 bottom-2 w-px"
+            className="absolute left-6 top-2 bottom-2 w-px sm:hidden"
             style={{ backgroundImage: "repeating-linear-gradient(var(--tw-gradient-stops))", backgroundColor: "transparent" }}
           />
-          {t.itinerary.stops.map((stop, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5 }}
-              className="grid grid-cols-[48px_1fr] sm:grid-cols-[60px_1fr] gap-5 sm:gap-7 py-7 relative"
-            >
-              <div className="w-12 h-12 sm:w-[60px] sm:h-[60px] rounded-full border border-piedra-200 bg-white dark:bg-negro-soft flex items-center justify-center font-mono text-sm sm:text-sm text-piedra relative z-10 flex-none">
-                {String(i + 1).padStart(2, "0")}
-              </div>
-              <div className="grid sm:grid-cols-[1fr_260px] lg:grid-cols-[1fr_380px] gap-6 lg:gap-10 items-center pb-2 border-b border-piedra-200 dark:border-negro-800 last:border-none">
-                <div>
-                  <h3 className="font-serif text-xl">{stop.t}</h3>
-                  <p className="text-piedra text-sm mt-2 max-w-md">{stop.d}</p>
+          {t.itinerary.stops.map((stop, i) => {
+            const wide = i === 0 || i === last;
+            return (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5 }}
+                className={`relative grid grid-cols-[48px_1fr] gap-5 py-7 sm:flex sm:flex-col sm:gap-0 sm:py-0 sm:rounded sm:overflow-hidden sm:border sm:border-piedra-200 sm:bg-white dark:sm:border-negro-800 dark:sm:bg-negro-800 ${wide ? "sm:col-span-2" : ""}`}
+              >
+                <div className="w-12 h-12 rounded-full border border-piedra-200 bg-white dark:bg-negro-soft flex items-center justify-center font-mono text-sm text-piedra relative z-10 flex-none sm:absolute sm:top-3 sm:left-3 sm:z-20 sm:w-10 sm:h-10 sm:border-none sm:bg-amarillo sm:text-[#151513] sm:font-semibold sm:shadow">
+                  {String(i + 1).padStart(2, "0")}
                 </div>
-                <div className="aspect-[4/3] rounded overflow-hidden border border-piedra-200 dark:border-negro-800">
-                  {i === 9 ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src="/images/brindis-pisco-sour.webp" alt="" className="w-full h-full object-cover" loading="lazy" />
-                  ) : (
-                    <Scene index={i} />
-                  )}
+                <div className="flex flex-col gap-5 pb-2 border-b border-piedra-200 dark:border-negro-800 sm:border-none sm:pb-0 sm:gap-0 sm:flex-1">
+                  <div className="sm:p-5 sm:order-last">
+                    <h3 className="font-serif text-xl">{stop.t}</h3>
+                    <p className="text-piedra text-sm mt-2 max-w-md">{stop.d}</p>
+                  </div>
+                  <div className={`aspect-[4/3] rounded overflow-hidden border border-piedra-200 dark:border-negro-800 sm:rounded-none sm:border-0 sm:order-first ${wide ? "sm:aspect-[21/9]" : ""}`}>
+                    {i === last ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src="/images/brindis-pisco-sour.webp" alt="" className="w-full h-full object-cover" loading="lazy" />
+                    ) : (
+                      <Scene index={i} />
+                    )}
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
