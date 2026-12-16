@@ -41,9 +41,10 @@ export default function Gallery() {
   return (
     <section id="gallery" className="py-8 sm:py-12 lg:py-16">
       <div className="container-cw">
-        <div className="max-w-xl mb-6 sm:mb-12">
+        <div className="max-w-xl mb-5 sm:mb-8">
           <span className="eyebrow">{t.gallery.eyebrow}</span>
           <h2 className="mt-3 text-4xl lg:text-5xl">{t.gallery.title}</h2>
+          <p className="mt-3 text-piedra text-lg">{t.gallery.sub}</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {GALLERY_PHOTOS.map((photo, i) => (

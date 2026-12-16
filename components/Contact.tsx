@@ -12,7 +12,7 @@ export default function Contact() {
   return (
     <section id="contact" className="py-8 sm:py-12 lg:py-16">
       <div className="container-cw">
-        <div className="max-w-xl mb-10">
+        <div className="max-w-xl mb-5 sm:mb-8">
           <span className="eyebrow">{t.contact.eyebrow}</span>
           <h2 className="mt-3 text-4xl lg:text-5xl">{t.contact.title}</h2>
         </div>

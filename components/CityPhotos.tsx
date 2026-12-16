@@ -8,15 +8,15 @@ export default function CityPhotos() {
   const { lang } = useApp();
   const [broken, setBroken] = useState<Record<number, boolean>>({});
   const copy = {
-    es: { eyebrow: "La ciudad", title: "Un poco más de Cusco" },
-    en: { eyebrow: "The city", title: "A little more of Cusco" },
+    es: { title: "Un poco más de Cusco", sub: "Calles y miradores poco conocidos que también recorremos en el camino." },
+    en: { title: "A little more of Cusco", sub: "Lesser-known streets and viewpoints we also pass along the way." },
   }[lang];
 
   return (
-    <div className="mt-14">
-      <div className="max-w-xl mb-8">
-        <span className="eyebrow">{copy.eyebrow}</span>
-        <h3 className="mt-3 text-2xl lg:text-3xl font-serif">{copy.title}</h3>
+    <div className="mt-10">
+      <div className="max-w-xl mb-5">
+        <h3 className="text-2xl lg:text-3xl font-serif">{copy.title}</h3>
+        <p className="mt-2 text-piedra">{copy.sub}</p>
       </div>
       <div className="flex gap-4 overflow-x-auto pb-3 -mx-6 px-6 snap-x">
         {CITY_PHOTOS.map((photo, i) =>

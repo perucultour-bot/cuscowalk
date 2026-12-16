@@ -6,7 +6,7 @@ export default function Testimonials() {
   return (
     <section id="testimonials" className="py-8 sm:py-12 lg:py-16">
       <div className="container-cw">
-        <div className="max-w-xl mb-10">
+        <div className="max-w-xl mb-5 sm:mb-8">
           <span className="eyebrow">{t.testimonials.eyebrow}</span>
           <h2 className="mt-3 text-4xl lg:text-5xl">{t.testimonials.title}</h2>
         </div>

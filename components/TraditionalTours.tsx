@@ -13,7 +13,7 @@ export default function TraditionalTours() {
   return (
     <section id="tours" className="py-8 sm:py-12 lg:py-16 bg-crema-600 dark:bg-negro-soft">
       <div className="container-cw">
-        <div className="max-w-xl mb-6 sm:mb-12">
+        <div className="max-w-xl mb-5 sm:mb-8">
           <span className="eyebrow">{copy.eyebrow}</span>
           <h2 className="mt-3 text-4xl lg:text-5xl">{copy.title}</h2>
         </div>

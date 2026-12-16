@@ -44,8 +44,7 @@ export const dictionary = {
         { t: "Museo del Luthier", d: "Instrumentos musicales tradicionales andinos." },
         { t: "Acueducto Colonial", d: "Un antiguo acueducto de piedra que todavía lleva agua por las calles altas de Cusco." },
         { t: "Huaca", d: "Un lugar ceremonial inca (huaca), sagrado para el culto a la tierra y el agua." },
-        { t: "Barrio de San Cristóbal", d: "Uno de los mejores miradores panorámicos de la ciudad." },
-        { t: "Final del tour", d: "Terminamos todos juntos con una bebida tradicional peruana." },
+        { t: "Barrio de San Cristóbal", d: "Uno de los mejores miradores de la ciudad. Aquí terminamos todos juntos con una bebida tradicional peruana." },
       ],
     },
     schedule: { eyebrow: "Horarios", title: "Elige el horario que prefieras", book: "Reservar" },
@@ -69,6 +68,7 @@ export const dictionary = {
     },
     gallery: {
       eyebrow: "Galería", title: "Cusco, parada a parada",
+      sub: "Son los rincones más bonitos de la ciudad, y varios de ellos casi ningún visitante los encuentra por su cuenta.",
       items: [
         { t: "Fuente Inca", d: "Plaza de Armas, punto de encuentro" },
         { t: "Hatun Rumiyoq", d: "El muro inca de las 12 esquinas" },
@@ -151,8 +151,7 @@ export const dictionary = {
         { t: "Luthier Museum", d: "Traditional Andean musical instruments." },
         { t: "Colonial Aqueduct", d: "An old stone aqueduct that still carries water through Cusco's upper streets." },
         { t: "Huaca", d: "An Inca ceremonial site (huaca), sacred to the worship of earth and water." },
-        { t: "San Cristóbal Neighborhood", d: "One of the best panoramic viewpoints in the city." },
-        { t: "End of the tour", d: "We finish together with a traditional Peruvian drink." },
+        { t: "San Cristóbal Neighborhood", d: "One of the best viewpoints in the city. We finish here together with a traditional Peruvian drink." },
       ],
     },
     schedule: { eyebrow: "Schedule", title: "Pick the time that works for you", book: "Book" },
@@ -176,6 +175,7 @@ export const dictionary = {
     },
     gallery: {
       eyebrow: "Gallery", title: "Cusco, stop by stop",
+      sub: "These are some of the most beautiful spots in the city, and several of them most visitors never find on their own.",
       items: [
         { t: "Inca Fountain", d: "Plaza de Armas, meeting point" },
         { t: "Hatun Rumiyoq", d: "The 12-angle Inca wall" },
