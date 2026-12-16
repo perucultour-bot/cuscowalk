@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Providers } from "@/components/Providers";
+import { dictionary } from "@/lib/i18n";
 import "./globals.css";
 
 // Las fuentes se cargan con un <link> a Google Fonts (ver <head>). next/font/google
@@ -44,17 +45,8 @@ const jsonLd = {
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    { q: "Is the tour really free?", a: "There's no booking fee and no fixed entry price. At the end of the tour, we'd love for each participant to leave a contribution for their guide, as a thank-you for their time and dedication." },
-    { q: "How long does it last?", a: "About 2 hours, walking at a comfortable pace." },
-    { q: "Where do we meet?", a: "At the Plaza de Armas in Cusco, at the Inca Fountain." },
-    { q: "How do I recognize the guide?", a: "They always carry a black umbrella." },
-    { q: "Do I need to book?", a: "Yes, we recommend booking ahead." },
-    { q: "Can I book the same day?", a: "Yes, you can always book the same day — our team is always ready to confirm availability." },
-    { q: "What should I bring?", a: "Comfortable clothes, walking shoes, sunscreen and water." },
-    { q: "Do you take groups?", a: "Yes. If your group is over 10 people, message us ahead." },
-    { q: "Do you take private groups?", a: "Yes, we accept private groups with advance notice — message us on WhatsApp to arrange the date and time." },
-  ].map(({ q, a }) => ({
+  // Mismas preguntas que la sección FAQ en inglés, para que nunca se desincronicen.
+  mainEntity: dictionary.en.faq.items.map(({ q, a }) => ({
     "@type": "Question",
     name: q,
     acceptedAnswer: { "@type": "Answer", text: a },
