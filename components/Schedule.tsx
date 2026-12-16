@@ -2,26 +2,15 @@
 
 import { useApp } from "./Providers";
 
+// Los tres horarios recorren el itinerario completo.
 const SLOTS = [
-  {
-    time: "10:30", suffix: "AM", full: "10:30 AM",
-    noteEs: "Incluye los miradores de San Blas y San Cristóbal, el acueducto colonial y la huaca inca.",
-    noteEn: "Includes the San Blas and San Cristóbal viewpoints, the colonial aqueduct and the Inca huaca.",
-  },
-  {
-    time: "1:00", suffix: "PM", full: "1:00 PM",
-    noteEs: "Incluye el Qorikancha (por fuera) y el taller del luthier.",
-    noteEn: "Includes Qorikancha (from outside) and the luthier's workshop.",
-  },
-  {
-    time: "3:30", suffix: "PM", full: "3:30 PM",
-    noteEs: "Incluye el Qorikancha (por fuera) y el taller del luthier.",
-    noteEn: "Includes Qorikancha (from outside) and the luthier's workshop.",
-  },
+  { time: "10:30", suffix: "AM", full: "10:30 AM" },
+  { time: "1:00", suffix: "PM", full: "1:00 PM" },
+  { time: "3:30", suffix: "PM", full: "3:30 PM" },
 ];
 
 export default function Schedule({ onPick }: { onPick: (slot: string) => void }) {
-  const { t, lang } = useApp();
+  const { t } = useApp();
 
   return (
     <section id="schedule" className="py-9 sm:py-16 lg:py-28">
@@ -37,7 +26,6 @@ export default function Schedule({ onPick }: { onPick: (slot: string) => void })
                 {s.time}
                 <span className="text-base ml-1">{s.suffix}</span>
               </span>
-              <p className="text-sm text-piedra mt-3 leading-relaxed">{lang === "es" ? s.noteEs : s.noteEn}</p>
               <a
                 href="#booking"
                 onClick={() => onPick(s.full)}

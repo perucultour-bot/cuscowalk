@@ -20,6 +20,26 @@ export type Tour = {
 // cambia los datos. No hace falta tocar nada más del sitio.
 export const TOURS: Tour[] = [
   {
+    // Ruta conocida en Cusco como "Valle VIP". En la web no usamos "VIP"
+    // porque el turista extranjero lo entiende como servicio privado.
+    slug: "valle-sagrado",
+    image: "/images/valle-sagrado-paisaje.webp",
+    name: { es: "Valle Sagrado Completo", en: "Full Sacred Valley Tour" },
+    duration: { es: "Día completo · un solo idioma", en: "Full day · one language only" },
+    description: {
+      es: "Un recorrido arqueológico y cultural por el Valle Sagrado de los Incas: Chinchero, Moray, Maras, Pisac y Ollantaytambo. Grupos en un solo idioma, inglés o español, nunca mezclados. Más tiempo en los sitios incas y menos en las tiendas.",
+      en: "An archaeological and cultural journey through the Sacred Valley of the Incas: Chinchero, Moray, Maras, Pisac and Ollantaytambo. Single-language groups, English or Spanish, never mixed. More time at the Inca sites, less time in shops.",
+    },
+    highlights: {
+      es: ["Guía en inglés o en español, por separado", "Terrazas de Moray y salineras de Maras", "Andenes de Pisac y fortaleza de Ollantaytambo", "Tejido tradicional en Chinchero (única parada de textiles)"],
+      en: ["English or Spanish guide, separate groups", "Moray terraces and Maras salt mines", "Pisac terraces and Ollantaytambo fortress", "Traditional weaving in Chinchero (the only textile stop)"],
+    },
+    whatsappMessage: {
+      es: "Hola, quiero reservar el tour Valle Sagrado Completo en español. ¿Me ayudan con la disponibilidad y el precio?",
+      en: "Hi, I'd like to book the Full Sacred Valley Tour in English. Can you help me with availability and pricing?",
+    },
+  },
+  {
     slug: "city-tour",
     image: "/images/sacsayhuaman-city-tour.webp",
     name: { es: "City Tour Cusco", en: "Cusco City Tour" },
@@ -35,24 +55,6 @@ export const TOURS: Tour[] = [
     whatsappMessage: {
       es: "Hola, quiero reservar el City Tour en Cusco. ¿Me ayudan con la disponibilidad y el precio?",
       en: "Hi, I'd like to book the Cusco City Tour. Can you help me with availability and pricing?",
-    },
-  },
-  {
-    slug: "valle-sagrado",
-    image: "/images/valle-sagrado-paisaje.webp",
-    name: { es: "Valle Sagrado", en: "Sacred Valley" },
-    duration: { es: "Día completo · 10-11 horas", en: "Full day · 10-11 hours" },
-    description: {
-      es: "Un día completo recorriendo Pisac, su mercado artesanal y andenes incas, y Ollantaytambo, una de las fortalezas mejor conservadas del imperio.",
-      en: "A full day through Pisac, its craft market and Inca terraces, and Ollantaytambo, one of the best-preserved fortresses of the empire.",
-    },
-    highlights: {
-      es: ["Mercado y andenes de Pisac", "Fortaleza de Ollantaytambo", "Paisajes andinos", "Almuerzo buffet incluido (opcional)"],
-      en: ["Pisac market and terraces", "Ollantaytambo fortress", "Andean landscapes", "Buffet lunch available (optional)"],
-    },
-    whatsappMessage: {
-      es: "Hola, quiero reservar el tour al Valle Sagrado. ¿Me ayudan con la disponibilidad y el precio?",
-      en: "Hi, I'd like to book the Sacred Valley tour. Can you help me with availability and pricing?",
     },
   },
   {
