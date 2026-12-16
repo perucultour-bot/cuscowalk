@@ -13,7 +13,7 @@ export default function Schedule({ onPick }: { onPick: (slot: string) => void })
   const { t } = useApp();
 
   return (
-    <section id="schedule" className="py-9 sm:py-16 lg:py-28">
+    <section id="schedule" className="py-8 sm:py-12 lg:py-16">
       <div className="container-cw">
         <div className="max-w-xl mb-6 sm:mb-12">
           <span className="eyebrow">{t.schedule.eyebrow}</span>

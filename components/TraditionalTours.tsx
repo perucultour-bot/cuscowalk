@@ -11,7 +11,7 @@ export default function TraditionalTours() {
   }[lang];
 
   return (
-    <section id="tours" className="py-9 sm:py-16 lg:py-28 bg-crema-600 dark:bg-negro-soft">
+    <section id="tours" className="py-8 sm:py-12 lg:py-16 bg-crema-600 dark:bg-negro-soft">
       <div className="container-cw">
         <div className="max-w-xl mb-6 sm:mb-12">
           <span className="eyebrow">{copy.eyebrow}</span>

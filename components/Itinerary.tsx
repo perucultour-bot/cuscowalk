@@ -8,7 +8,7 @@ export default function Itinerary() {
   const { t } = useApp();
 
   return (
-    <section id="itinerary" className="py-9 sm:py-16 lg:py-28">
+    <section id="itinerary" className="py-8 sm:py-12 lg:py-16">
       <div className="container-cw">
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} className="max-w-xl mb-6 sm:mb-12">
           <span className="eyebrow">{t.itinerary.eyebrow}</span>

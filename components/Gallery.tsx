@@ -39,7 +39,7 @@ export default function Gallery() {
   }
 
   return (
-    <section id="gallery" className="py-9 sm:py-16 lg:py-28">
+    <section id="gallery" className="py-8 sm:py-12 lg:py-16">
       <div className="container-cw">
         <div className="max-w-xl mb-6 sm:mb-12">
           <span className="eyebrow">{t.gallery.eyebrow}</span>

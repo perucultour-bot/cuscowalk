@@ -17,7 +17,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-9 sm:py-16 lg:py-28">
+    <section id="about" className="py-8 sm:py-12 lg:py-16">
       <div className="container-cw grid lg:grid-cols-[1.1fr_1fr] gap-14">
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }}>
           <span className="eyebrow">{t.about.eyebrow}</span>

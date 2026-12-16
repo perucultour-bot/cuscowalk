@@ -6,7 +6,7 @@ export const dictionary = {
     hero: {
       badge: "★ Free Walking Tour #1 en Cusco",
       tags: ["Historia", "Arquitectura Inca", "Cultura Viva", "Sin Pago Adelantado"],
-      titleLine1: "Free Walking Tour en Cusco,",
+      titleLine1: "Únete al mejor Free Walking Tour de Cusco,",
       titleEm: "con guías que crecieron aquí",
       sub: "Dos horas a pie por el centro histórico: muros incas, San Blas, un mirador de la ciudad y las historias detrás de cada lugar, contadas por guías oficiales y antropólogos de Cusco.",
       cta1: "Reservar Gratis",
@@ -117,8 +117,8 @@ export const dictionary = {
     hero: {
       badge: "★ Free Walking Tour #1 in Cusco",
       tags: ["History", "Inca Architecture", "Living Culture", "No Upfront Cost"],
-      titleLine1: "Free Walking Tour in Cusco,",
-      titleEm: "with guides who grew up here",
+      titleLine1: "Join the Best Free Walking Tour in Cusco,",
+      titleEm: "led by guides who grew up here",
       sub: "Two hours on foot through the old town: Inca walls, San Blas, a city viewpoint and the stories behind them, told by licensed guides and anthropologists from Cusco.",
       cta1: "Book Free Now",
       cta2: "See the Route",
