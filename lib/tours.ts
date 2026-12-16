@@ -31,8 +31,8 @@ export const TOURS: Tour[] = [
       en: "An archaeological and cultural journey through the Sacred Valley of the Incas: Chinchero, Moray, Maras, Pisac and Ollantaytambo. Single-language groups, English or Spanish, never mixed. More time at the Inca sites, less time in shops.",
     },
     highlights: {
-      es: ["Guía en inglés o en español, por separado", "Terrazas de Moray y salineras de Maras", "Andenes de Pisac y fortaleza de Ollantaytambo", "Tejido tradicional en Chinchero (única parada de textiles)"],
-      en: ["English or Spanish guide, separate groups", "Moray terraces and Maras salt mines", "Pisac terraces and Ollantaytambo fortress", "Traditional weaving in Chinchero (the only textile stop)"],
+      es: ["Guía en inglés o en español, por separado", "Terrazas de Moray y salineras de Maras", "Andenes de Pisac y fortaleza de Ollantaytambo", "Tejido tradicional en Chinchero (única parada de textiles)", "Almuerzo incluido"],
+      en: ["English or Spanish guide, separate groups", "Moray terraces and Maras salt mines", "Pisac terraces and Ollantaytambo fortress", "Traditional weaving in Chinchero (the only textile stop)", "Lunch included"],
     },
     whatsappMessage: {
       es: "Hola, quiero reservar el tour Valle Sagrado Completo en español. ¿Me ayudan con la disponibilidad y el precio?",
