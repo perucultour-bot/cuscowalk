@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useApp } from "./Providers";
 
 const NAV_KEYS = ["about", "itinerary", "schedule", "tours", "gallery", "reviews", "faq", "contact"] as const;
@@ -12,6 +13,11 @@ export default function Header() {
   const { t, lang, setLang, theme, toggleTheme } = useApp();
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const pathname = usePathname();
+  // Logo blanco sobre la foto oscura del inicio y en modo oscuro; negro sobre fondo claro.
+  const overHero = pathname === "/" && !scrolled;
+  const logoSrc = theme === "dark" || overHero ? "/images/logo-cusco-walk-blanco.png" : "/images/logo-cusco-walk-negro.png";
+  const drawerLogoSrc = theme === "dark" ? "/images/logo-cusco-walk-blanco.png" : "/images/logo-cusco-walk-negro.png";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -29,7 +35,7 @@ export default function Header() {
         <div className="container-cw flex items-center justify-between gap-6">
           <a href="/#hero" className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo-96.webp" alt="Cusco Walk" className="h-10 w-10 rounded object-cover" />
+            <img src={logoSrc} alt="Cusco Walk" width={229} height={112} className="h-11 w-auto" />
           </a>
           <nav className="hidden lg:flex items-center gap-8">
             {NAV_KEYS.map((k) => (
@@ -66,7 +72,7 @@ export default function Header() {
           <div className="flex justify-between items-center mb-10">
             <span className="flex items-center gap-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/logo-96.webp" alt="Cusco Walk" className="h-9 w-9 rounded object-cover" />
+      <img src={drawerLogoSrc} alt="Cusco Walk" width={229} height={112} className="h-10 w-auto" />
     </span>
             <button onClick={() => setDrawerOpen(false)} className="w-9 h-9 rounded-full border border-piedra-200" aria-label="Cerrar menú">✕</button>
           </div>
